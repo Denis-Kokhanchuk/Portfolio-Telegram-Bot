@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denys Kokhanchuk — Telegram Bot Developer</title>
+<meta name="description" content="Telegram bots for European companies: sales catalogs, support, courses, internal tools. Python · aiogram · Stripe. Remote.">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232c; --text:#e6edf3;
+    --muted:#8b949e; --accent:#2ea043; --accent2:#3fb950; --border:#2a323d;
+    --radius:14px; --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(14,17,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-weight:700;letter-spacing:.2px}
+  .brand span{color:var(--accent2)}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:14px}
+  .nav-links a:hover{color:var(--text);text-decoration:none}
+  .lang{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:6px 11px;font-size:13px;cursor:pointer;font-weight:600}
+  .lang button.active{background:var(--accent);color:#fff}
+  @media(max-width:720px){.nav-links a:not(.cta){display:none}}
+
+  /* Hero */
+  .hero{padding:80px 0 60px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.5px}
+  .hero h1 em{color:var(--accent2);font-style:normal}
+  .hero p.lead{color:var(--muted);font-size:18px;margin-top:18px;max-width:560px}
+  .hero-cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2);text-decoration:none}
+  .btn-ghost{border-color:var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent2);text-decoration:none}
+  .photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--panel);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;padding:48px 0 36px}.photo{max-width:320px}}
+
+  /* Sections */
+  section{padding:64px 0;border-top:1px solid var(--border)}
+  .sec-title{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent2);font-weight:700;margin-bottom:10px}
+  .sec-head{font-size:clamp(24px,3.5vw,32px);margin-bottom:12px;letter-spacing:-.3px}
+  .sec-sub{color:var(--muted);max-width:620px;margin-bottom:36px}
+
+  /* Cases */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .case{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .case:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .case-img{aspect-ratio:16/9;background:linear-gradient(135deg,#1c232c,#0e1116);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;overflow:hidden}
+  .case-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .case-body{padding:22px}
+  .case-tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent2);font-weight:700;margin-bottom:8px}
+  .case h3{font-size:19px;margin-bottom:10px}
+  .case p{color:var(--muted);font-size:15px}
+  .case .meta{margin-top:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+  .case .meta strong{color:var(--text)}
+  @media(max-width:720px){.cases{grid-template-columns:1fr}}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .about-grid p{color:var(--muted);margin-bottom:16px}
+  .about-grid p strong{color:var(--text)}
+  .stat-list{list-style:none;display:grid;gap:12px}
+  .stat-list li{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:14px}
+  .stat-list li b{color:var(--accent2)}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr}}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  form{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;margin-top:14px}
+  input,textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:11px 13px;color:var(--text);font-size:15px;font-family:inherit}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent2)}
+  textarea{min-height:120px;resize:vertical}
+  form button{margin-top:18px;width:100%}
+  .contact-side p{color:var(--muted);margin-bottom:14px}
+  .contact-side .big{font-size:18px;color:var(--text);font-weight:600}
+  .contact-side a{word-break:break-all}
+  @media(max-width:720px){.contact-grid{grid-template-columns:1fr}}
+
+  /* Footer */
+  footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .disclaimer{font-size:12px;color:#6e7681;margin-top:10px;max-width:700px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Denys <span>Kokhanchuk</span></div>
+    <div class="nav-links">
+      <a href="#work" data-i18n="nav_work">Work</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <div class="lang">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-ua" onclick="setLang('ua')">UA</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none">
+    <div>
+      <h1 data-i18n="hero_h1">Telegram bots for European companies — <em>sales, support, courses, internal tools</em>.</h1>
+      <p class="lead" data-i18n="hero_lead">I'm Denys Kokhanchuk, an independent developer. Since 2022 I've shipped production bots in Python, aiogram and Stripe. You write to me, I scope it, I build it, I hand it over — no agency in between.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" data-i18n="hero_cta1">Start a project</a>
+        <a href="#work" class="btn btn-ghost" data-i18n="hero_cta2">See work</a>
+      </div>
+    </div>
+    <div class="photo">
+      <!-- Replace src with your square photo -->
+      <img src="photo.jpg" alt="Denys Kokhanchuk" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Your photo here<br>(photo.jpg — square, neutral background)</span>'">
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-title" data-i18n="work_kicker">Selected work</div>
+    <h2 class="sec-head" data-i18n="work_head">Bots that run real operations</h2>
+    <p class="sec-sub" data-i18n="work_sub">Four types of problems I take on. The scenarios below describe the kind of systems I build — replace the images and copy with your own project screenshots and real outcomes.</p>
+
+    <div class="cases">
+      <article class="case">
+        <div class="case-img"><img src="case-catalog.jpg" alt="Sales catalog bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-catalog.jpg</span>'"></div>
+        <div class="case-body">
+          <span class="case-tag" data-i18n="c1_tag">Sales &amp; catalogs</span>
+          <h3 data-i18n="c1_title">Catalog with cart and Stripe checkout in Telegram</h3>
+          <p data-i18n="c1_desc">Products, variants, cart, Stripe checkout, stock, and a private operator chat where an order is marked shipped.</p>
+          <div class="meta" data-i18n="c1_meta"><strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Stripe</div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-img"><img src="case-support.jpg" alt="Support bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-support.jpg</span>'"></div>
+        <div class="case-body">
+          <span class="case-tag" data-i18n="c2_tag">Support &amp; FAQ</span>
+          <h3 data-i18n="c2_title">Support bot with order lookup and human handoff</h3>
+          <p data-i18n="c2_desc">Order status in plain language, the questions your team answers every day, and a handoff to a human with the transcript attached.</p>
+          <div class="meta" data-i18n="c2_meta"><strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · webhooks</div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-img"><img src="case-courses.jpg" alt="Course bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-courses.jpg</span>'"></div>
+        <div class="case-body">
+          <span class="case-tag" data-i18n="c3_tag">Courses in Telegram</span>
+          <h3 data-i18n="c3_title">Cohort bot: payment, drip lessons, homework, reminders</h3>
+          <p data-i18n="c3_desc">Payment before access, drip lessons, homework, and reminders that stop once the work is done.</p>
+          <div class="meta" data-i18n="c3_meta"><strong>Stack:</strong> Python · aiogram 3 · Redis · Stripe</div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-img"><img src="case-internal.jpg" alt="Internal bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-internal.jpg</span>'"></div>
+        <div class="case-body">
+          <span class="case-tag" data-i18n="c4_tag">Internal tools</span>
+          <h3 data-i18n="c4_title">Internal bot for a studio: standups, time off, follow-ups</h3>
+          <p data-i18n="c4_desc">Async standups, time off, proposal follow-ups — inside the chat the team already uses.</p>
+          <div class="meta" data-i18n="c4_meta"><strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Docker</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-title" data-i18n="about_kicker">About</div>
+    <h2 class="sec-head" data-i18n="about_head">Independent developer, no agency in between</h2>
+    <div class="about-grid">
+      <div>
+        <p data-i18n="about_p1"><strong>I start from the real workflow, not a feature list.</strong> You see the conversation — customer side and operator side — before I write the bot.</p>
+        <p data-i18n="about_p2">Typical stack: Python and aiogram, PostgreSQL, webhooks, Docker on a VPS. Stripe when money moves. Node.js or a small Mini App only if the product needs a real screen.</p>
+        <p data-i18n="about_p3">Engagements start at €650. A catalog with payments and roles sits above that, and I'll say so before any build.</p>
+      </div>
+      <ul class="stat-list">
+        <li data-i18n="stat1"><b>2022</b> — freelancing since January</li>
+        <li data-i18n="stat2"><b>Bachelor's</b> — Computer Science, Ternopil Ivan Puluj National Technical University, 2020–2024</li>
+        <li data-i18n="stat3"><b>Languages</b> — English, Ukrainian</li>
+        <li data-i18n="stat4"><b>Hours</b> — Central European time, remote</li>
+        <li data-i18n="stat5"><b>Contact</b> — Telegram @Joorkool · kokhanchuk.denys@gmail.com</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-title" data-i18n="contact_kicker">Contact</div>
+    <h2 class="sec-head" data-i18n="contact_head">Tell me what the bot should do on a Tuesday morning</h2>
+    <div class="contact-grid">
+      <form id="contact-form" onsubmit="return sendMail(event)">
+        <label for="name" data-i18n="f_name">Name</label>
+        <input id="name" name="name" required>
+        <label for="email" data-i18n="f_email">Email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="msg" data-i18n="f_msg">What should the bot do?</label>
+        <textarea id="msg" name="msg" required></textarea>
+        <button type="submit" class="btn btn-primary" data-i18n="f_send">Send message</button>
+      </form>
+      <div class="contact-side">
+        <p data-i18n="contact_side1">Prefer a quick chat? Message me on Telegram:</p>
+        <p class="big"><a href="https://t.me/Joorkool" target="_blank" rel="noopener">@Joorkool</a></p>
+        <p style="margin-top:20px" data-i18n="contact_side2">Or email:</p>
+        <p class="big"><a href="mailto:kokhanchuk.denys@gmail.com">kokhanchuk.denys@gmail.com</a></p>
+        <p style="margin-top:24px;font-size:13px" data-i18n="contact_side3">I reply within one business day, Central European time.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div>© 2025 Denys Kokhanchuk</div>
+  <div><a href="https://t.me/Joorkool" target="_blank" rel="noopener">Telegram @Joorkool</a></div>
+</footer>
+<p class="wrap disclaimer" data-i18n="disclaimer">Portfolio scenarios illustrate the types of systems I build. Client names and metrics are illustrative unless confirmed in writing.</p>
+
+<script>
+/* ---------- i18n ---------- */
+const I18N = {
+  en: {
+    nav_work:"Work", nav_about:"About", nav_contact:"Contact",
+    hero_h1:"Telegram bots for European companies — <em>sales, support, courses, internal tools</em>.",
+    hero_lead:"I'm Denys Kokhanchuk, an independent developer. Since 2022 I've shipped production bots in Python, aiogram and Stripe. You write to me, I scope it, I build it, I hand it over — no agency in between.",
+    hero_cta1:"Start a project", hero_cta2:"See work",
+    work_kicker:"Selected work", work_head:"Bots that run real operations",
+    work_sub:"Four types of problems I take on. The scenarios below describe the kind of systems I build — replace the images and copy with your own project screenshots and real outcomes.",
+    c1_tag:"Sales & catalogs", c1_title:"Catalog with cart and Stripe checkout in Telegram",
+    c1_desc:"Products, variants, cart, Stripe checkout, stock, and a private operator chat where an order is marked shipped.",
+    c1_meta:"<strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Stripe",
+    c2_tag:"Support & FAQ", c2_title:"Support bot with order lookup and human handoff",
+    c2_desc:"Order status in plain language, the questions your team answers every day, and a handoff to a human with the transcript attached.",
+    c2_meta:"<strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · webhooks",
+    c3_tag:"Courses in Telegram", c3_title:"Cohort bot: payment, drip lessons, homework, reminders",
+    c3_desc:"Payment before access, drip lessons, homework, and reminders that stop once the work is done.",
+    c3_meta:"<strong>Stack:</strong> Python · aiogram 3 · Redis · Stripe",
+    c4_tag:"Internal tools", c4_title:"Internal bot for a studio: standups, time off, follow-ups",
+    c4_desc:"Async standups, time off, proposal follow-ups — inside the chat the team already uses.",
+    c4_meta:"<strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Docker",
+    about_kicker:"About", about_head:"Independent developer, no agency in between",
+    about_p1:"<strong>I start from the real workflow, not a feature list.</strong> You see the conversation — customer side and operator side — before I write the bot.",
+    about_p2:"Typical stack: Python and aiogram, PostgreSQL, webhooks, Docker on a VPS. Stripe when money moves. Node.js or a small Mini App only if the product needs a real screen.",
+    about_p3:"Engagements start at €650. A catalog with payments and roles sits above that, and I'll say so before any build.",
+    stat1:"<b>2022</b> — freelancing since January",
+    stat2:"<b>Bachelor's</b> — Computer Science, Ternopil Ivan Puluj National Technical University, 2020–2024",
+    stat3:"<b>Languages</b> — English, Ukrainian",
+    stat4:"<b>Hours</b> — Central European time, remote",
+    stat5:"<b>Contact</b> — Telegram @Joorkool · kokhanchuk.denys@gmail.com",
+    contact_kicker:"Contact", contact_head:"Tell me what the bot should do on a Tuesday morning",
+    f_name:"Name", f_email:"Email", f_msg:"What should the bot do?", f_send:"Send message",
+    contact_side1:"Prefer a quick chat? Message me on Telegram:",
+    contact_side2:"Or email:", contact_side3:"I reply within one business day, Central European time.",
+    disclaimer:"Portfolio scenarios illustrate the types of systems I build. Client names and metrics are illustrative unless confirmed in writing."
+  },
+  ua: {
+    nav_work:"Роботи", nav_about:"Про мене", nav_contact:"Контакти",
+    hero_h1:"Telegram-боти для європейських компаній — <em>продажі, підтримка, курси, внутрішні інструменти</em>.",
+    hero_lead:"Я Денис Коханчук, працюю самостійно. З 2022 року здаю продакшн-ботів на Python, aiogram і Stripe. Пишете мені — я оцінюю обсяг, збираю і передаю. Агенції між нами немає.",
+    hero_cta1:"Почати проєкт", hero_cta2:"Дивитись роботи",
+    work_kicker:"Обрані роботи", work_head:"Боти, які ведуть реальні процеси",
+    work_sub:"Чотири типи задач, які я беру. Сценарії нижче описують тип систем, які я будую — замініть зображення й текст на власні скріншоти та реальні результати.",
+    c1_tag:"Продажі й каталоги", c1_title:"Каталог з кошиком і Stripe-оплатою в Telegram",
+    c1_desc:"Товари, варіанти, кошик, Stripe-оплата, залишки й приватний чат оператора, де замовлення позначають відправленим.",
+    c1_meta:"<strong>Стек:</strong> Python · aiogram 3 · PostgreSQL · Stripe",
+    c2_tag:"Підтримка й FAQ", c2_title:"Бот підтримки з пошуком замовлення й передачею людині",
+    c2_desc:"Статус замовлення простою мовою, щоденні питання команди й передача людині з транскриптом.",
+    c2_meta:"<strong>Стек:</strong> Python · aiogram 3 · PostgreSQL · вебхуки",
+    c3_tag:"Курси в Telegram", c3_title:"Бот потоку: оплата, drip-уроки, домашки, нагадування",
+    c3_desc:"Оплата до доступу, drip-уроки, домашки й нагадування, які зупиняються, коли роботу здано.",
+    c3_meta:"<strong>Стек:</strong> Python · aiogram 3 · Redis · Stripe",
+    c4_tag:"Внутрішні інструменти", c4_title:"Внутрішній бот студії: стендапи, відпустки, фолоу-апи",
+    c4_desc:"Асинхронні стендапи, відпустки, нагадування по пропозиціях — у чаті, який команда вже використовує.",
+    c4_meta:"<strong>Стек:</strong> Python · aiogram 3 · PostgreSQL · Docker",
+    about_kicker:"Про мене", about_head:"Самостійний розробник, без агенції між нами",
+    about_p1:"<strong>Починаю з реального процесу, а не зі списку фіч.</strong> Ви бачите сценарій — бік клієнта й бік оператора — до того, як я пишу бота.",
+    about_p2:"Типовий стек: Python і aiogram, PostgreSQL, вебхуки, Docker на VPS. Stripe, коли рухаються гроші. Node.js або невеликий Mini App — лише якщо продукту потрібен реальний екран.",
+    about_p3:"Проєкти від €650. Каталог з оплатою й ролями — вище, і я скажу про це до початку роботи.",
+    stat1:"<b>2022</b> — фріланс із січня",
+    stat2:"<b>Бакалавр</b> — комп'ютерні науки, ТНТУ імені Івана Пулюя, 2020–2024",
+    stat3:"<b>Мови</b> — англійська, українська",
+    stat4:"<b>Години</b> — Центральна Європа, віддалено",
+    stat5:"<b>Контакт</b> — Telegram @Joorkool · kokhanchuk.denys@gmail.com",
+    contact_kicker:"Контакти", contact_head:"Розкажіть, що бот має робити у вівторок зранку",
+    f_name:"Ім'я", f_email:"Email", f_msg:"Що має робити бот?", f_send:"Надіслати",
+    contact_side1:"Хочете швидше? Напишіть у Telegram:",
+    contact_side2:"Або email:", contact_side3:"Відповідаю протягом одного робочого дня, Центральна Європа.",
+    disclaimer:"Сценарії портфоліо ілюструють типи систем, які я будую. Назви клієнтів і метрики — ілюстративні, якщо не підтверджені письмово."
+  }
+};
+
+let lang = 'en';
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l === 'ua' ? 'uk' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(I18N[l][k] !== undefined) el.innerHTML = I18N[l][k];
+  });
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  document.getElementById('btn-ua').classList.toggle('active', l==='ua');
+  localStorage.setItem('lang', l);
+}
+
+/* ---------- Contact form → mailto ---------- */
+function sendMail(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('msg').value.trim();
+  const subject = encodeURIComponent('Project inquiry from ' + name);
+  const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
+  window.location.href = 'mailto:kokhanchuk.denys@gmail.com?subject=' + subject + '&body=' + body;
+  return false;
+}
+
+/* restore language */
+setLang(localStorage.getItem('lang') || 'en');
+</script>
+</body>
+</html>
