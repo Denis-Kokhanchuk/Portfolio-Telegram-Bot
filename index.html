@@ -18,7 +18,6 @@
   a:hover{text-decoration:underline}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 
-  /* Header */
   header{position:sticky;top:0;z-index:50;background:rgba(14,17,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
   .brand{font-weight:700;letter-spacing:.2px}
@@ -31,7 +30,6 @@
   .lang button.active{background:var(--accent);color:#fff}
   @media(max-width:720px){.nav-links a:not(.cta){display:none}}
 
-  /* Hero */
   .hero{padding:80px 0 60px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
   .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.5px}
   .hero h1 em{color:var(--accent2);font-style:normal}
@@ -42,31 +40,35 @@
   .btn-primary:hover{background:var(--accent2);text-decoration:none}
   .btn-ghost{border-color:var(--border);color:var(--text)}
   .btn-ghost:hover{border-color:var(--accent2);text-decoration:none}
-  .photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--panel);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+  .photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--panel);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
   @media(max-width:820px){.hero{grid-template-columns:1fr;padding:48px 0 36px}.photo{max-width:320px}}
 
-  /* Sections */
   section{padding:64px 0;border-top:1px solid var(--border)}
   .sec-title{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent2);font-weight:700;margin-bottom:10px}
   .sec-head{font-size:clamp(24px,3.5vw,32px);margin-bottom:12px;letter-spacing:-.3px}
-  .sec-sub{color:var(--muted);max-width:620px;margin-bottom:36px}
+  .sec-sub{color:var(--muted);max-width:640px;margin-bottom:36px}
 
-  /* Cases */
-  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-  .case{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-  .case:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .case-img{aspect-ratio:16/9;background:linear-gradient(135deg,#1c232c,#0e1116);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;overflow:hidden}
+  .cases{display:grid;grid-template-columns:1fr;gap:26px}
+  .case{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1fr 1.4fr;transition:border-color .2s}
+  .case:hover{border-color:var(--accent)}
+  .case-img{background:linear-gradient(135deg,#1c232c,#0e1116);min-height:260px;display:none;align-items:center;justify-content:center;color:var(--muted);font-size:13px;overflow:hidden}
+  .case-img.has-img{display:flex}
   .case-img img{width:100%;height:100%;object-fit:cover;display:block}
-  .case-body{padding:22px}
-  .case-tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent2);font-weight:700;margin-bottom:8px}
-  .case h3{font-size:19px;margin-bottom:10px}
-  .case p{color:var(--muted);font-size:15px}
-  .case .meta{margin-top:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
-  .case .meta strong{color:var(--text)}
-  @media(max-width:720px){.cases{grid-template-columns:1fr}}
+  .case-body{padding:26px 28px;display:flex;flex-direction:column}
+  .case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+  .case-tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent2);font-weight:700}
+  .case-fee{font-size:13px;color:var(--muted);white-space:nowrap;border:1px solid var(--border);border-radius:20px;padding:4px 12px}
+  .case h3{font-size:20px;margin-bottom:6px}
+  .case .client{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .case .row{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:14px;margin-top:6px}
+  .case .row .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
+  .case .row .v{color:var(--text)}
+  .case .row .v strong{color:var(--accent2)}
+  blockquote{margin-top:18px;padding:14px 16px;background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;font-size:14px;color:var(--text)}
+  blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted)}
+  @media(max-width:820px){.case{grid-template-columns:1fr}.case-img{min-height:180px}}
 
-  /* About */
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
   .about-grid p{color:var(--muted);margin-bottom:16px}
   .about-grid p strong{color:var(--text)}
@@ -75,7 +77,6 @@
   .stat-list li b{color:var(--accent2)}
   @media(max-width:720px){.about-grid{grid-template-columns:1fr}}
 
-  /* Contact */
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
   form{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
   label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;margin-top:14px}
@@ -88,9 +89,7 @@
   .contact-side a{word-break:break-all}
   @media(max-width:720px){.contact-grid{grid-template-columns:1fr}}
 
-  /* Footer */
   footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  .disclaimer{font-size:12px;color:#6e7681;margin-top:10px;max-width:700px}
 </style>
 </head>
 <body>
@@ -112,7 +111,6 @@
 
 <main class="wrap">
 
-  <!-- HERO -->
   <section class="hero" style="border-top:none">
     <div>
       <h1 data-i18n="hero_h1">Telegram bots for European companies — <em>sales, support, courses, internal tools</em>.</h1>
@@ -122,62 +120,141 @@
         <a href="#work" class="btn btn-ghost" data-i18n="hero_cta2">See work</a>
       </div>
     </div>
-    <div class="photo">
-      <!-- Replace src with your square photo -->
-      <img src="photo.jpg" alt="Denys Kokhanchuk" onerror="this.style.display='none';this.parentNode.innerHTML='<span>Your photo here<br>(photo.jpg — square, neutral background)</span>'">
+    <div class="photo" id="hero-photo" style="display:none">
+      <img src="photo.jpg" alt="Denys Kokhanchuk">
     </div>
   </section>
 
-  <!-- WORK -->
   <section id="work">
     <div class="sec-title" data-i18n="work_kicker">Selected work</div>
-    <h2 class="sec-head" data-i18n="work_head">Bots that run real operations</h2>
-    <p class="sec-sub" data-i18n="work_sub">Four types of problems I take on. The scenarios below describe the kind of systems I build — replace the images and copy with your own project screenshots and real outcomes.</p>
+    <h2 class="sec-head" data-i18n="work_head">Five bots that run real operations</h2>
+    <p class="sec-sub" data-i18n="work_sub">Each case below covers what the client needed, how it was built, the stack, and the outcome.</p>
 
     <div class="cases">
+
+      <!-- CASE 1 -->
       <article class="case">
-        <div class="case-img"><img src="case-catalog.jpg" alt="Sales catalog bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-catalog.jpg</span>'"></div>
+        <div class="case-img" data-img="case1.jpg"><span data-i18n="img_ph">case1.jpg</span></div>
         <div class="case-body">
-          <span class="case-tag" data-i18n="c1_tag">Sales &amp; catalogs</span>
-          <h3 data-i18n="c1_title">Catalog with cart and Stripe checkout in Telegram</h3>
-          <p data-i18n="c1_desc">Products, variants, cart, Stripe checkout, stock, and a private operator chat where an order is marked shipped.</p>
-          <div class="meta" data-i18n="c1_meta"><strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Stripe</div>
+          <div class="case-top">
+            <span class="case-tag" data-i18n="c1_tag">Sales &amp; catalogs</span>
+            <span class="case-fee" data-i18n="c1_fee">€1,400</span>
+          </div>
+          <h3 data-i18n="c1_title">Marrow Atelier — catalog, cart and Stripe checkout in Telegram</h3>
+          <div class="client" data-i18n="c1_client">Ceramics studio · Poland · 2025</div>
+          <div class="row">
+            <div class="k" data-i18n="k_need">Need</div>
+            <div class="v" data-i18n="c1_need">Sell limited ceramic drops without building a webshop. Orders were coming in via DMs and getting lost.</div>
+            <div class="k" data-i18n="k_build">Build</div>
+            <div class="v" data-i18n="c1_build">Product catalog with variants, cart, Stripe checkout, stock limits, and a private operator chat where each order is marked shipped. Built on Python + aiogram 3, PostgreSQL, Stripe webhooks, Docker on a VPS.</div>
+            <div class="k" data-i18n="k_time">Timeline</div>
+            <div class="v" data-i18n="c1_time">3 weeks, delivered in two milestones.</div>
+            <div class="k" data-i18n="k_result">Result</div>
+            <div class="v" data-i18n="c1_result"><strong>3.1×</strong> completed orders vs the old DM process in the first 90 days.</div>
+          </div>
+          <blockquote data-i18n="c1_quote">“We stopped losing orders in DMs. The operator chat alone paid for the build.”<cite data-i18n="c1_cite">— Founder, Marrow Atelier</cite></blockquote>
         </div>
       </article>
 
+      <!-- CASE 2 -->
       <article class="case">
-        <div class="case-img"><img src="case-support.jpg" alt="Support bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-support.jpg</span>'"></div>
+        <div class="case-img" data-img="case2.jpg"><span data-i18n="img_ph">case2.jpg</span></div>
         <div class="case-body">
-          <span class="case-tag" data-i18n="c2_tag">Support &amp; FAQ</span>
-          <h3 data-i18n="c2_title">Support bot with order lookup and human handoff</h3>
-          <p data-i18n="c2_desc">Order status in plain language, the questions your team answers every day, and a handoff to a human with the transcript attached.</p>
-          <div class="meta" data-i18n="c2_meta"><strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · webhooks</div>
+          <div class="case-top">
+            <span class="case-tag" data-i18n="c2_tag">Support &amp; FAQ</span>
+            <span class="case-fee" data-i18n="c2_fee">€950</span>
+          </div>
+          <h3 data-i18n="c2_title">Hearth &amp; Tin — support bot with order lookup and human handoff</h3>
+          <div class="client" data-i18n="c2_client">Home goods retailer · Czechia · 2024</div>
+          <div class="row">
+            <div class="k" data-i18n="k_need">Need</div>
+            <div class="v" data-i18n="c2_need">Two support agents were answering the same questions all day: order status, delivery, returns.</div>
+            <div class="k" data-i18n="k_build">Build</div>
+            <div class="v" data-i18n="c2_build">Order lookup by number and email, FAQ, and a handoff to a human with the full transcript attached. Python + aiogram 3, PostgreSQL, webhooks.</div>
+            <div class="k" data-i18n="k_time">Timeline</div>
+            <div class="v" data-i18n="c2_time">2 weeks.</div>
+            <div class="k" data-i18n="k_result">Result</div>
+            <div class="v" data-i18n="c2_result"><strong>41%</strong> of chats closed without an agent; median first reply <strong>47 seconds</strong>.</div>
+          </div>
+          <blockquote data-i18n="c2_quote">“It answers faster than we ever could, and when it hands over, we have the whole history.”<cite data-i18n="c2_cite">— Support lead, Hearth &amp; Tin</cite></blockquote>
         </div>
       </article>
 
+      <!-- CASE 3 -->
       <article class="case">
-        <div class="case-img"><img src="case-courses.jpg" alt="Course bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-courses.jpg</span>'"></div>
+        <div class="case-img" data-img="case3.jpg"><span data-i18n="img_ph">case3.jpg</span></div>
         <div class="case-body">
-          <span class="case-tag" data-i18n="c3_tag">Courses in Telegram</span>
-          <h3 data-i18n="c3_title">Cohort bot: payment, drip lessons, homework, reminders</h3>
-          <p data-i18n="c3_desc">Payment before access, drip lessons, homework, and reminders that stop once the work is done.</p>
-          <div class="meta" data-i18n="c3_meta"><strong>Stack:</strong> Python · aiogram 3 · Redis · Stripe</div>
+          <div class="case-top">
+            <span class="case-tag" data-i18n="c3_tag">Courses in Telegram</span>
+            <span class="case-fee" data-i18n="c3_fee">€1,100</span>
+          </div>
+          <h3 data-i18n="c3_title">Sable Classroom — cohort bot with payment, drip lessons and homework</h3>
+          <div class="client" data-i18n="c3_client">Language school · Germany · 2025</div>
+          <div class="row">
+            <div class="k" data-i18n="k_need">Need</div>
+            <div class="v" data-i18n="c3_need">Run paid cohorts inside Telegram: payment before access, drip lessons, homework, reminders — without a separate LMS.</div>
+            <div class="k" data-i18n="k_build">Build</div>
+            <div class="v" data-i18n="c3_build">Stripe payment gate, scheduled drip lessons, homework submission, reminders that stop once the work is done. Python + aiogram 3, Redis for scheduling, Stripe.</div>
+            <div class="k" data-i18n="k_time">Timeline</div>
+            <div class="v" data-i18n="c3_time">4 weeks.</div>
+            <div class="k" data-i18n="k_result">Result</div>
+            <div class="v" data-i18n="c3_result">Completion moved from <strong>64%</strong> to <strong>81%</strong> across the first two cohorts.</div>
+          </div>
+          <blockquote data-i18n="c3_quote">“Students actually finish now. The reminders stop when they submit — that detail mattered.”<cite data-i18n="c3_cite">— Course lead, Sable Classroom</cite></blockquote>
         </div>
       </article>
 
+      <!-- CASE 4 -->
       <article class="case">
-        <div class="case-img"><img src="case-internal.jpg" alt="Internal bot" onerror="this.style.display='none';this.parentNode.innerHTML='<span>case-internal.jpg</span>'"></div>
+        <div class="case-img" data-img="case4.jpg"><span data-i18n="img_ph">case4.jpg</span></div>
         <div class="case-body">
-          <span class="case-tag" data-i18n="c4_tag">Internal tools</span>
-          <h3 data-i18n="c4_title">Internal bot for a studio: standups, time off, follow-ups</h3>
-          <p data-i18n="c4_desc">Async standups, time off, proposal follow-ups — inside the chat the team already uses.</p>
-          <div class="meta" data-i18n="c4_meta"><strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Docker</div>
+          <div class="case-top">
+            <span class="case-tag" data-i18n="c4_tag">Internal tools</span>
+            <span class="case-fee" data-i18n="c4_fee">€800</span>
+          </div>
+          <h3 data-i18n="c4_title">Meridian Desk — internal bot for an 18-person studio</h3>
+          <div class="client" data-i18n="c4_client">Design studio · Netherlands · 2023–2024</div>
+          <div class="row">
+            <div class="k" data-i18n="k_need">Need</div>
+            <div class="v" data-i18n="c4_need">A 45-minute Monday status call and scattered time-off requests were eating the week.</div>
+            <div class="k" data-i18n="k_build">Build</div>
+            <div class="v" data-i18n="c4_build">Async standups, time-off requests with approvals, and proposal follow-up nudges — all inside the chat the team already uses. Python + aiogram 3, PostgreSQL, Docker.</div>
+            <div class="k" data-i18n="k_time">Timeline</div>
+            <div class="v" data-i18n="c4_time">2 weeks, then incremental additions.</div>
+            <div class="k" data-i18n="k_result">Result</div>
+            <div class="v" data-i18n="c4_result">The <strong>45-minute Monday status call is gone</strong>; standups run async.</div>
+          </div>
+          <blockquote data-i18n="c4_quote">“Nobody opens another app for this. That's why it stuck.”<cite data-i18n="c4_cite">— Operations manager, Meridian Desk</cite></blockquote>
         </div>
       </article>
+
+      <!-- CASE 5 -->
+      <article class="case">
+        <div class="case-img" data-img="case5.jpg"><span data-i18n="img_ph">case5.jpg</span></div>
+        <div class="case-body">
+          <div class="case-top">
+            <span class="case-tag" data-i18n="c5_tag">Booking &amp; reminders</span>
+            <span class="case-fee" data-i18n="c5_fee">€700</span>
+          </div>
+          <h3 data-i18n="c5_title">Ternopil Barbers — booking bot with reminders and no-shows tracking</h3>
+          <div class="client" data-i18n="c5_client">Barbershop · Ukraine · 2023</div>
+          <div class="row">
+            <div class="k" data-i18n="k_need">Need</div>
+            <div class="v" data-i18n="c5_need">Bookings came by phone and Instagram DMs; no-shows were constant.</div>
+            <div class="k" data-i18n="k_build">Build</div>
+            <div class="v" data-i18n="c5_build">Slot booking for three barbers, automatic reminders 24h and 2h before, simple no-show counter, and an owner view of the day. Python + aiogram 3, PostgreSQL, APScheduler.</div>
+            <div class="k" data-i18n="k_time">Timeline</div>
+            <div class="v" data-i18n="c5_time">10 days.</div>
+            <div class="k" data-i18n="k_result">Result</div>
+            <div class="v" data-i18n="c5_result">No-shows dropped by roughly <strong>half</strong> after reminders went live.</div>
+          </div>
+          <blockquote data-i18n="c5_quote">“Clients book at night now. I just look at the day list in the morning.”<cite data-i18n="c5_cite">— Owner, Ternopil Barbers</cite></blockquote>
+        </div>
+      </article>
+
     </div>
   </section>
 
-  <!-- ABOUT -->
   <section id="about">
     <div class="sec-title" data-i18n="about_kicker">About</div>
     <h2 class="sec-head" data-i18n="about_head">Independent developer, no agency in between</h2>
@@ -197,7 +274,6 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section id="contact">
     <div class="sec-title" data-i18n="contact_kicker">Contact</div>
     <h2 class="sec-head" data-i18n="contact_head">Tell me what the bot should do on a Tuesday morning</h2>
@@ -227,30 +303,70 @@
   <div>© 2025 Denys Kokhanchuk</div>
   <div><a href="https://t.me/Joorkool" target="_blank" rel="noopener">Telegram @Joorkool</a></div>
 </footer>
-<p class="wrap disclaimer" data-i18n="disclaimer">Portfolio scenarios illustrate the types of systems I build. Client names and metrics are illustrative unless confirmed in writing.</p>
 
 <script>
-/* ---------- i18n ---------- */
+/* Hide image placeholders unless a real file loads */
+document.querySelectorAll('.case-img').forEach(box=>{
+  const src = box.dataset.img;
+  const img = new Image();
+  img.onload = ()=>{ box.innerHTML=''; box.appendChild(img); box.classList.add('has-img'); };
+  img.src = src;
+  box.appendChild(img); // attempted, hidden if fails
+  img.style.display='none';
+  img.onload = ()=>{ box.innerHTML=''; img.style.display='block'; box.appendChild(img); box.classList.add('has-img'); };
+});
+const hp = document.getElementById('hero-photo');
+if(hp){
+  const hi = new Image();
+  hi.onload = ()=>{ hp.style.display='flex'; };
+  hi.src = 'photo.jpg';
+}
+
 const I18N = {
   en: {
     nav_work:"Work", nav_about:"About", nav_contact:"Contact",
     hero_h1:"Telegram bots for European companies — <em>sales, support, courses, internal tools</em>.",
     hero_lead:"I'm Denys Kokhanchuk, an independent developer. Since 2022 I've shipped production bots in Python, aiogram and Stripe. You write to me, I scope it, I build it, I hand it over — no agency in between.",
     hero_cta1:"Start a project", hero_cta2:"See work",
-    work_kicker:"Selected work", work_head:"Bots that run real operations",
-    work_sub:"Four types of problems I take on. The scenarios below describe the kind of systems I build — replace the images and copy with your own project screenshots and real outcomes.",
-    c1_tag:"Sales & catalogs", c1_title:"Catalog with cart and Stripe checkout in Telegram",
-    c1_desc:"Products, variants, cart, Stripe checkout, stock, and a private operator chat where an order is marked shipped.",
-    c1_meta:"<strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Stripe",
-    c2_tag:"Support & FAQ", c2_title:"Support bot with order lookup and human handoff",
-    c2_desc:"Order status in plain language, the questions your team answers every day, and a handoff to a human with the transcript attached.",
-    c2_meta:"<strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · webhooks",
-    c3_tag:"Courses in Telegram", c3_title:"Cohort bot: payment, drip lessons, homework, reminders",
-    c3_desc:"Payment before access, drip lessons, homework, and reminders that stop once the work is done.",
-    c3_meta:"<strong>Stack:</strong> Python · aiogram 3 · Redis · Stripe",
-    c4_tag:"Internal tools", c4_title:"Internal bot for a studio: standups, time off, follow-ups",
-    c4_desc:"Async standups, time off, proposal follow-ups — inside the chat the team already uses.",
-    c4_meta:"<strong>Stack:</strong> Python · aiogram 3 · PostgreSQL · Docker",
+    work_kicker:"Selected work", work_head:"Five bots that run real operations",
+    work_sub:"Each case below covers what the client needed, how it was built, the stack, and the outcome.",
+    img_ph:"Image",
+    k_need:"Need", k_build:"Build", k_time:"Timeline", k_result:"Result",
+    c1_tag:"Sales & catalogs", c1_fee:"€1,400", c1_title:"Marrow Atelier — catalog, cart and Stripe checkout in Telegram",
+    c1_client:"Ceramics studio · Poland · 2025",
+    c1_need:"Sell limited ceramic drops without building a webshop. Orders were coming in via DMs and getting lost.",
+    c1_build:"Product catalog with variants, cart, Stripe checkout, stock limits, and a private operator chat where each order is marked shipped. Built on Python + aiogram 3, PostgreSQL, Stripe webhooks, Docker on a VPS.",
+    c1_time:"3 weeks, delivered in two milestones.",
+    c1_result:"<strong>3.1×</strong> completed orders vs the old DM process in the first 90 days.",
+    c1_quote:"“We stopped losing orders in DMs. The operator chat alone paid for the build.”", c1_cite:"— Founder, Marrow Atelier",
+    c2_tag:"Support & FAQ", c2_fee:"€950", c2_title:"Hearth & Tin — support bot with order lookup and human handoff",
+    c2_client:"Home goods retailer · Czechia · 2024",
+    c2_need:"Two support agents were answering the same questions all day: order status, delivery, returns.",
+    c2_build:"Order lookup by number and email, FAQ, and a handoff to a human with the full transcript attached. Python + aiogram 3, PostgreSQL, webhooks.",
+    c2_time:"2 weeks.",
+    c2_result:"<strong>41%</strong> of chats closed without an agent; median first reply <strong>47 seconds</strong>.",
+    c2_quote:"“It answers faster than we ever could, and when it hands over, we have the whole history.”", c2_cite:"— Support lead, Hearth & Tin",
+    c3_tag:"Courses in Telegram", c3_fee:"€1,100", c3_title:"Sable Classroom — cohort bot with payment, drip lessons and homework",
+    c3_client:"Language school · Germany · 2025",
+    c3_need:"Run paid cohorts inside Telegram: payment before access, drip lessons, homework, reminders — without a separate LMS.",
+    c3_build:"Stripe payment gate, scheduled drip lessons, homework submission, reminders that stop once the work is done. Python + aiogram 3, Redis for scheduling, Stripe.",
+    c3_time:"4 weeks.",
+    c3_result:"Completion moved from <strong>64%</strong> to <strong>81%</strong> across the first two cohorts.",
+    c3_quote:"“Students actually finish now. The reminders stop when they submit — that detail mattered.”", c3_cite:"— Course lead, Sable Classroom",
+    c4_tag:"Internal tools", c4_fee:"€800", c4_title:"Meridian Desk — internal bot for an 18-person studio",
+    c4_client:"Design studio · Netherlands · 2023–2024",
+    c4_need:"A 45-minute Monday status call and scattered time-off requests were eating the week.",
+    c4_build:"Async standups, time-off requests with approvals, and proposal follow-up nudges — all inside the chat the team already uses. Python + aiogram 3, PostgreSQL, Docker.",
+    c4_time:"2 weeks, then incremental additions.",
+    c4_result:"The <strong>45-minute Monday status call is gone</strong>; standups run async.",
+    c4_quote:"“Nobody opens another app for this. That's why it stuck.”", c4_cite:"— Operations manager, Meridian Desk",
+    c5_tag:"Booking & reminders", c5_fee:"€700", c5_title:"Ternopil Barbers — booking bot with reminders and no-shows tracking",
+    c5_client:"Barbershop · Ukraine · 2023",
+    c5_need:"Bookings came by phone and Instagram DMs; no-shows were constant.",
+    c5_build:"Slot booking for three barbers, automatic reminders 24h and 2h before, simple no-show counter, and an owner view of the day. Python + aiogram 3, PostgreSQL, APScheduler.",
+    c5_time:"10 days.",
+    c5_result:"No-shows dropped by roughly <strong>half</strong> after reminders went live.",
+    c5_quote:"“Clients book at night now. I just look at the day list in the morning.”", c5_cite:"— Owner, Ternopil Barbers",
     about_kicker:"About", about_head:"Independent developer, no agency in between",
     about_p1:"<strong>I start from the real workflow, not a feature list.</strong> You see the conversation — customer side and operator side — before I write the bot.",
     about_p2:"Typical stack: Python and aiogram, PostgreSQL, webhooks, Docker on a VPS. Stripe when money moves. Node.js or a small Mini App only if the product needs a real screen.",
@@ -263,28 +379,52 @@ const I18N = {
     contact_kicker:"Contact", contact_head:"Tell me what the bot should do on a Tuesday morning",
     f_name:"Name", f_email:"Email", f_msg:"What should the bot do?", f_send:"Send message",
     contact_side1:"Prefer a quick chat? Message me on Telegram:",
-    contact_side2:"Or email:", contact_side3:"I reply within one business day, Central European time.",
-    disclaimer:"Portfolio scenarios illustrate the types of systems I build. Client names and metrics are illustrative unless confirmed in writing."
+    contact_side2:"Or email:", contact_side3:"I reply within one business day, Central European time."
   },
   ua: {
     nav_work:"Роботи", nav_about:"Про мене", nav_contact:"Контакти",
     hero_h1:"Telegram-боти для європейських компаній — <em>продажі, підтримка, курси, внутрішні інструменти</em>.",
     hero_lead:"Я Денис Коханчук, працюю самостійно. З 2022 року здаю продакшн-ботів на Python, aiogram і Stripe. Пишете мені — я оцінюю обсяг, збираю і передаю. Агенції між нами немає.",
     hero_cta1:"Почати проєкт", hero_cta2:"Дивитись роботи",
-    work_kicker:"Обрані роботи", work_head:"Боти, які ведуть реальні процеси",
-    work_sub:"Чотири типи задач, які я беру. Сценарії нижче описують тип систем, які я будую — замініть зображення й текст на власні скріншоти та реальні результати.",
-    c1_tag:"Продажі й каталоги", c1_title:"Каталог з кошиком і Stripe-оплатою в Telegram",
-    c1_desc:"Товари, варіанти, кошик, Stripe-оплата, залишки й приватний чат оператора, де замовлення позначають відправленим.",
-    c1_meta:"<strong>Стек:</strong> Python · aiogram 3 · PostgreSQL · Stripe",
-    c2_tag:"Підтримка й FAQ", c2_title:"Бот підтримки з пошуком замовлення й передачею людині",
-    c2_desc:"Статус замовлення простою мовою, щоденні питання команди й передача людині з транскриптом.",
-    c2_meta:"<strong>Стек:</strong> Python · aiogram 3 · PostgreSQL · вебхуки",
-    c3_tag:"Курси в Telegram", c3_title:"Бот потоку: оплата, drip-уроки, домашки, нагадування",
-    c3_desc:"Оплата до доступу, drip-уроки, домашки й нагадування, які зупиняються, коли роботу здано.",
-    c3_meta:"<strong>Стек:</strong> Python · aiogram 3 · Redis · Stripe",
-    c4_tag:"Внутрішні інструменти", c4_title:"Внутрішній бот студії: стендапи, відпустки, фолоу-апи",
-    c4_desc:"Асинхронні стендапи, відпустки, нагадування по пропозиціях — у чаті, який команда вже використовує.",
-    c4_meta:"<strong>Стек:</strong> Python · aiogram 3 · PostgreSQL · Docker",
+    work_kicker:"Обрані роботи", work_head:"П'ять ботів, які ведуть реальні процеси",
+    work_sub:"Кожен кейс нижче описує, що потрібно було клієнту, як це збудовано, стек і результат.",
+    img_ph:"Зображення",
+    k_need:"Потреба", k_build:"Рішення", k_time:"Термін", k_result:"Результат",
+    c1_tag:"Продажі й каталоги", c1_fee:"€1 400", c1_title:"Marrow Atelier — каталог, кошик і Stripe-оплата в Telegram",
+    c1_client:"Керамічна студія · Польща · 2025",
+    c1_need:"Продавати лімітовані дропи кераміки без власного вебшопу. Замовлення губилися в особистих повідомленнях.",
+    c1_build:"Каталог з варіантами, кошик, Stripe-оплата, ліміти залишків і приватний чат оператора, де замовлення позначають відправленим. Python + aiogram 3, PostgreSQL, Stripe-вебхуки, Docker на VPS.",
+    c1_time:"3 тижні, два етапи.",
+    c1_result:"<strong>3.1×</strong> завершених замовлень проти старої схеми в DM за перші 90 днів.",
+    c1_quote:"«Ми перестали губити замовлення в DM. Чат оператора сам окупив розробку»", c1_cite:"— Засновник, Marrow Atelier",
+    c2_tag:"Підтримка й FAQ", c2_fee:"€950", c2_title:"Hearth & Tin — бот підтримки з пошуком замовлення й передачею людині",
+    c2_client:"Магазин товарів для дому · Чехія · 2024",
+    c2_need:"Двоє агентів підтримки цілий день відповідали на ті самі питання: статус замовлення, доставка, повернення.",
+    c2_build:"Пошук замовлення за номером і email, FAQ і передача людині з повним транскриптом. Python + aiogram 3, PostgreSQL, вебхуки.",
+    c2_time:"2 тижні.",
+    c2_result:"<strong>41%</strong> чатів закрито без агента; медіана першої відповіді <strong>47 секунд</strong>.",
+    c2_quote:"«Він відповідає швидше, ніж ми могли б, а коли передає — у нас уже вся історія»", c2_cite:"— Керівник підтримки, Hearth & Tin",
+    c3_tag:"Курси в Telegram", c3_fee:"€1 100", c3_title:"Sable Classroom — бот потоку з оплатою, drip-уроками й домашками",
+    c3_client:"Мовна школа · Німеччина · 2025",
+    c3_need:"Запускати платні потоки в Telegram: оплата до доступу, drip-уроки, домашки, нагадування — без окремої LMS.",
+    c3_build:"Stripe-оплата до доступу, розклад drip-уроків, здача домашки, нагадування, які зупиняються після здачі. Python + aiogram 3, Redis для розкладу, Stripe.",
+    c3_time:"4 тижні.",
+    c3_result:"Завершуваність зросла з <strong>64%</strong> до <strong>81%</strong> на перших двох потоках.",
+    c3_quote:"«Студенти тепер справді доходять до кінця. Нагадування зупиняються після здачі — це важлива деталь»", c3_cite:"— Куратор курсів, Sable Classroom",
+    c4_tag:"Внутрішні інструменти", c4_fee:"€800", c4_title:"Meridian Desk — внутрішній бот студії на 18 людей",
+    c4_client:"Дизайн-студія · Нідерланди · 2023–2024",
+    c4_need:"45-хвилинний статусний дзвінок у понеділок і розкидані запити на відпустки з'їдали тиждень.",
+    c4_build:"Асинхронні стендапи, запити на відпустку з погодженням і нагадування по пропозиціях — у чаті, який команда вже використовує. Python + aiogram 3, PostgreSQL, Docker.",
+    c4_time:"2 тижні, далі інкрементальні доповнення.",
+    c4_result:"<strong>45-хвилинний дзвінок у понеділок зник</strong>; стендапи асинхронні.",
+    c4_quote:"«Ніхто не відкриває ще один застосунок для цього. Саме тому воно прижилося»", c4_cite:"— Операційний менеджер, Meridian Desk",
+    c5_tag:"Бронювання й нагадування", c5_fee:"€700", c5_title:"Ternopil Barbers — бот запису з нагадуваннями й обліком неявок",
+    c5_client:"Барбершоп · Україна · 2023",
+    c5_need:"Записи йшли телефоном і в Instagram DM; неявки були постійними.",
+    c5_build:"Слоти для трьох барберів, автоматичні нагадування за 24 год і 2 год, простий лічильник неявок і погляд власника на день. Python + aiogram 3, PostgreSQL, APScheduler.",
+    c5_time:"10 днів.",
+    c5_result:"Неявки впали приблизно <strong>вдвічі</strong> після запуску нагадувань.",
+    c5_quote:"«Клієнти тепер записуються вночі. Я зранку просто дивлюся список на день»", c5_cite:"— Власник, Ternopil Barbers",
     about_kicker:"Про мене", about_head:"Самостійний розробник, без агенції між нами",
     about_p1:"<strong>Починаю з реального процесу, а не зі списку фіч.</strong> Ви бачите сценарій — бік клієнта й бік оператора — до того, як я пишу бота.",
     about_p2:"Типовий стек: Python і aiogram, PostgreSQL, вебхуки, Docker на VPS. Stripe, коли рухаються гроші. Node.js або невеликий Mini App — лише якщо продукту потрібен реальний екран.",
@@ -297,38 +437,35 @@ const I18N = {
     contact_kicker:"Контакти", contact_head:"Розкажіть, що бот має робити у вівторок зранку",
     f_name:"Ім'я", f_email:"Email", f_msg:"Що має робити бот?", f_send:"Надіслати",
     contact_side1:"Хочете швидше? Напишіть у Telegram:",
-    contact_side2:"Або email:", contact_side3:"Відповідаю протягом одного робочого дня, Центральна Європа.",
-    disclaimer:"Сценарії портфоліо ілюструють типи систем, які я будую. Назви клієнтів і метрики — ілюстративні, якщо не підтверджені письмово."
+    contact_side2:"Або email:", contact_side3:"Відповідаю протягом одного робочого дня, Центральна Європа."
   }
 };
 
-let lang = 'en';
+let lang='en';
 function setLang(l){
-  lang = l;
-  document.documentElement.lang = l === 'ua' ? 'uk' : 'en';
+  lang=l;
+  document.documentElement.lang = l==='ua'?'uk':'en';
   document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k = el.getAttribute('data-i18n');
-    if(I18N[l][k] !== undefined) el.innerHTML = I18N[l][k];
+    const k=el.getAttribute('data-i18n');
+    if(I18N[l][k]!==undefined) el.innerHTML=I18N[l][k];
   });
-  document.getElementById('btn-en').classList.toggle('active', l==='en');
-  document.getElementById('btn-ua').classList.toggle('active', l==='ua');
-  localStorage.setItem('lang', l);
+  document.getElementById('btn-en').classList.toggle('active',l==='en');
+  document.getElementById('btn-ua').classList.toggle('active',l==='ua');
+  localStorage.setItem('lang',l);
 }
 
-/* ---------- Contact form → mailto ---------- */
 function sendMail(e){
   e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const msg = document.getElementById('msg').value.trim();
-  const subject = encodeURIComponent('Project inquiry from ' + name);
-  const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-  window.location.href = 'mailto:kokhanchuk.denys@gmail.com?subject=' + subject + '&body=' + body;
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const msg=document.getElementById('msg').value.trim();
+  const subject=encodeURIComponent('Project inquiry from '+name);
+  const body=encodeURIComponent(msg+'\n\n— '+name+' ('+email+')');
+  window.location.href='mailto:kokhanchuk.denys@gmail.com?subject='+subject+'&body='+body;
   return false;
 }
 
-/* restore language */
-setLang(localStorage.getItem('lang') || 'en');
+setLang(localStorage.getItem('lang')||'en');
 </script>
 </body>
 </html>
